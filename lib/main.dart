@@ -3,11 +3,14 @@ import 'package:provider/provider.dart';
 import 'package:expense_tracker/database/app_database.dart';
 import 'package:expense_tracker/database/daos/transaction_dao.dart';
 import 'package:expense_tracker/database/daos/wallet_dao.dart';
+import 'package:expense_tracker/database/daos/budget_dao.dart';
 import 'package:expense_tracker/features/transactions/data/transaction_repository.dart';
 import 'package:expense_tracker/features/transactions/presentation/transaction_provider.dart';
 import 'package:expense_tracker/features/wallet/data/wallet_repository.dart';
 import 'package:expense_tracker/features/wallet/presentation/wallet_provider.dart';
 import 'package:expense_tracker/navigation/main_navigation.dart';
+import 'package:expense_tracker/features/budget/presentation/budget_provider.dart';
+import 'package:expense_tracker/features/budget/data/budget_repository.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,6 +26,10 @@ Future<void> main() async {
   final walletDao = WalletDao();
   final walletRepository = WalletRepository(walletDao);
 
+  // Budget database layers.
+  final budgetDao = BudgetDao();
+  final budgetRepository = BudgetRepository(budgetDao);
+
   runApp(
     MultiProvider(
       providers: [
@@ -37,6 +44,10 @@ Future<void> main() async {
             return walletProvider!
               ..updateTransactions(transactionProvider.transactions);
           },
+        ),
+
+        ChangeNotifierProvider(
+          create: (_) => BudgetProvider(budgetRepository)..loadBudgets(),
         ),
       ],
       child: const ExpenseTrackerApp(),

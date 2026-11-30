@@ -2,6 +2,7 @@ class AppTables {
   static const String transactions = 'transactions';
   static const String categories = 'categories';
   static const String wallets = 'wallets';
+  static const String budgets = 'budgets';
 }
 
 class TransactionFields {

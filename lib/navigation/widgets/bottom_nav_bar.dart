@@ -32,7 +32,7 @@ class BottomNavBar extends StatelessWidget {
       child: NavigationBar(
         selectedIndex: selectedIndex,
         onDestinationSelected: onItemSelected,
-        indicatorColor: Colors.green.withValues(alpha: 0.15),
+        indicatorColor: Theme.of(context).primaryColor.withValues(alpha: 0.1),
 
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
 
