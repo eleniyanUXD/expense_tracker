@@ -6,6 +6,8 @@ class TransactionFormField extends StatelessWidget {
   final TextEditingController controller;
   final TextInputType keyboardType;
   final String? Function(String?)? validator;
+  final bool obscureText;
+  final Widget? suffixIcon;
 
   const TransactionFormField({
     super.key,
@@ -14,6 +16,8 @@ class TransactionFormField extends StatelessWidget {
     required this.controller,
     this.keyboardType = TextInputType.text,
     this.validator,
+    this.obscureText = false,
+    this.suffixIcon,
   });
 
   @override
@@ -30,8 +34,10 @@ class TransactionFormField extends StatelessWidget {
           controller: controller,
           keyboardType: keyboardType,
           validator: validator,
+          obscureText: obscureText,
           decoration: InputDecoration(
             hintText: hintText,
+            suffixIcon: suffixIcon,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 16,
               vertical: 14,

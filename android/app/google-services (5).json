@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "949637880849",
+    "project_id": "cashwise-d2a94",
+    "storage_bucket": "cashwise-d2a94.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:949637880849:android:1a7791d5fe49df1bed65b0",
+        "android_client_info": {
+          "package_name": "com.example.expense_tracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDfm7IL8w8W_1XN4N2m3cR66lTSd6Imz6o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,19 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:expense_tracker/firebase_options.dart';
 import 'package:expense_tracker/database/app_database.dart';
 import 'package:expense_tracker/database/daos/transaction_dao.dart';
 import 'package:expense_tracker/database/daos/wallet_dao.dart';
 import 'package:expense_tracker/database/daos/budget_dao.dart';
+
 import 'package:expense_tracker/features/transactions/data/transaction_repository.dart';
 import 'package:expense_tracker/features/transactions/presentation/transaction_provider.dart';
+
 import 'package:expense_tracker/features/wallet/data/wallet_repository.dart';
 import 'package:expense_tracker/features/wallet/presentation/wallet_provider.dart';
-import 'package:expense_tracker/navigation/main_navigation.dart';
-import 'package:expense_tracker/features/budget/presentation/budget_provider.dart';
+
 import 'package:expense_tracker/features/budget/data/budget_repository.dart';
+import 'package:expense_tracker/features/budget/presentation/budget_provider.dart';
+
+import 'package:expense_tracker/features/auth/data/auth_repository.dart';
+import 'package:expense_tracker/features/auth/presentation/auth_provider.dart';
+import 'package:expense_tracker/features/auth/presentation/widgets/auth_gate.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize Firebase.
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   // Initialize Hive database.
   await AppDatabase.init();
@@ -33,6 +44,8 @@ Future<void> main() async {
   runApp(
     MultiProvider(
       providers: [
+        ChangeNotifierProvider(create: (_) => AuthProvider(AuthRepository())),
+
         ChangeNotifierProvider(
           create: (_) =>
               TransactionProvider(transactionRepository)..loadTransactions(),
@@ -62,12 +75,12 @@ class ExpenseTrackerApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Expense Tracker',
+      title: 'CashWise',
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MainNavigation(),
+      home: AuthGate(),
     );
   }
 }
