@@ -5,6 +5,7 @@ import 'package:expense_tracker/navigation/models/navigation_items.dart';
 import 'widgets/bottom_nav_bar.dart';
 import '../features/wallet/presentation/wallet_screen.dart';
 import '../features/budget/presentation/budget_screen.dart';
+import '../features/profile/presentation/profile_screen.dart';
 
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key});
@@ -21,7 +22,7 @@ class _MainNavigationState extends State<MainNavigation> {
     const TransactionListsScreen(),
     const WalletScreen(),
     const BudgetScreen(),
-    const Center(child: Text('Profile')),
+    const ProfileScreen(),
   ];
 
   final List<NavigationItem> _navigationItems = const [
