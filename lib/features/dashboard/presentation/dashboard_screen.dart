@@ -10,6 +10,7 @@ import 'package:expense_tracker/features/dashboard/presentation/widgets/dashboar
 import 'package:expense_tracker/features/transactions/models/transaction_model.dart';
 import 'package:expense_tracker/features/dashboard/presentation/widgets/dashboard_header.dart';
 import 'package:expense_tracker/features/transactions/presentation/add_transaction_screen.dart';
+import 'package:expense_tracker/features/auth/presentation/auth_provider.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -56,6 +57,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final authUser = context.watch<AuthProvider>().user;
+
+    final userName = authUser?.name.trim().isNotEmpty == true
+        ? authUser!.name
+        : 'User';
+
     final allTransactions = context.watch<TransactionProvider>().transactions;
 
     final transactions = _filterTransactions(allTransactions);
@@ -118,7 +125,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const DashboardHeader(userName: 'User'),
+              DashboardHeader(userName: userName),
               const SizedBox(height: 30),
               Row(
                 children: [

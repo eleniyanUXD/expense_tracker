@@ -3,6 +3,7 @@ class AppTables {
   static const String categories = 'categories';
   static const String wallets = 'wallets';
   static const String budgets = 'budgets';
+  static const String settings = 'settings';
 }
 
 class TransactionFields {

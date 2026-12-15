@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:expense_tracker/features/profile/presentation/profile_screen.dart';
 
 class DashboardHeader extends StatelessWidget {
   final String? userName;
@@ -17,16 +18,47 @@ class DashboardHeader extends StatelessWidget {
     }
   }
 
+  String get initials {
+    final name = userName?.trim() ?? '';
+
+    if (name.isEmpty) return 'U';
+
+    final parts = name.split(RegExp(r'\s+'));
+
+    if (parts.length == 1) {
+      return parts.first[0].toUpperCase();
+    }
+
+    return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const CircleAvatar(
-          radius: 26,
-          backgroundColor: Color.fromARGB(255, 228, 228, 228),
-          child: Icon(Icons.person, color: Colors.blueGrey, size: 30),
+        GestureDetector(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const ProfileScreen()),
+            );
+          },
+          child: CircleAvatar(
+            radius: 26,
+            backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+            child: Text(
+              initials,
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onPrimaryContainer,
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
         ),
+
         const SizedBox(width: 12),
+
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -37,7 +69,9 @@ class DashboardHeader extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                userName ?? 'User',
+                userName?.trim().isNotEmpty == true ? userName!.trim() : 'User',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -46,13 +80,16 @@ class DashboardHeader extends StatelessWidget {
             ],
           ),
         ),
+
         Container(
           decoration: BoxDecoration(
-            color: Colors.grey[200],
+            color: Theme.of(context).colorScheme.primaryContainer,
             shape: BoxShape.circle,
           ),
           child: IconButton(
-            onPressed: () {},
+            onPressed: () {
+              // Notification functionality will be added later.
+            },
             icon: const Icon(Icons.notifications_none),
           ),
         ),

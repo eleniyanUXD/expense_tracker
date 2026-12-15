@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:expense_tracker/features/auth/data/auth_repository.dart';
 import 'package:expense_tracker/features/auth/models/auth_model.dart';
@@ -6,10 +8,17 @@ import 'package:firebase_auth/firebase_auth.dart';
 class AuthProvider extends ChangeNotifier {
   final AuthRepository _authRepository;
 
-  AuthProvider(this._authRepository);
+  AuthProvider(this._authRepository) {
+    _authStateSubscription = _authRepository.authStateChanges.listen((user) {
+      _user = user;
+      notifyListeners();
+    });
+  }
 
   AuthModel? _user;
   AuthModel? get user => _user;
+
+  late final StreamSubscription<AuthModel?> _authStateSubscription;
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
@@ -47,7 +56,6 @@ class AuthProvider extends ChangeNotifier {
         email: email,
         password: password,
       );
-
       return true;
     } on FirebaseAuthException catch (e) {
       _errorMessage = e.message ?? 'Registration failed.';
@@ -66,7 +74,6 @@ class AuthProvider extends ChangeNotifier {
 
     try {
       _user = await _authRepository.signIn(email: email, password: password);
-
       return true;
     } on FirebaseAuthException catch (e) {
       _errorMessage = e.message ?? 'Login failed.';
@@ -102,5 +109,11 @@ class AuthProvider extends ChangeNotifier {
     } finally {
       _setLoading(false);
     }
+  }
+
+  @override
+  void dispose() {
+    _authStateSubscription.cancel();
+    super.dispose();
   }
 }

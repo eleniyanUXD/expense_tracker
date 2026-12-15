@@ -23,6 +23,9 @@ import 'package:expense_tracker/features/auth/presentation/widgets/auth_gate.dar
 import 'package:expense_tracker/features/profile/data/profile_repository.dart';
 import 'package:expense_tracker/features/profile/presentation/profile_provider.dart';
 
+import 'package:expense_tracker/features/settings/data/settings_repository.dart';
+import 'package:expense_tracker/features/settings/presentation/settings_provider.dart';
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -68,6 +71,10 @@ Future<void> main() async {
 
         ChangeNotifierProvider(
           create: (_) => ProfileProvider(ProfileRepository()),
+        ),
+
+        ChangeNotifierProvider(
+          create: (_) => SettingsProvider(SettingsRepository())..loadSettings(),
         ),
       ],
       child: const ExpenseTrackerApp(),

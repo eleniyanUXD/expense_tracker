@@ -22,7 +22,6 @@ class _MainNavigationState extends State<MainNavigation> {
     const TransactionListsScreen(),
     const WalletScreen(),
     const BudgetScreen(),
-    const ProfileScreen(),
   ];
 
   final List<NavigationItem> _navigationItems = const [
@@ -45,11 +44,6 @@ class _MainNavigationState extends State<MainNavigation> {
       label: 'Budgets',
       icon: Icons.pie_chart_outline,
       selectedIcon: Icons.pie_chart,
-    ),
-    NavigationItem(
-      label: 'Profile',
-      icon: Icons.person_outline,
-      selectedIcon: Icons.person,
     ),
   ];
 

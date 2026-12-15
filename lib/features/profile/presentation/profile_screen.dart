@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import 'package:expense_tracker/features/settings/presentation/settings_screen.dart';
 import 'package:expense_tracker/features/profile/presentation/profile_provider.dart';
 import 'package:expense_tracker/features/profile/presentation/widgets/profile_header.dart';
 import 'package:expense_tracker/features/profile/presentation/widgets/profile_info_tile.dart';
@@ -51,17 +51,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     if (shouldSignOut != true || !mounted) return;
 
-    final authProvider = context.read<AuthProvider>();
-    await authProvider.signOut();
+    try {
+      await context.read<AuthProvider>().signOut();
+    } catch (e) {
+      if (!mounted) return;
 
-    if (authProvider.errorMessage != null && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            authProvider.errorMessage ??
-                'Unable to sign out. Please try again.',
-          ),
-        ),
+        const SnackBar(content: Text('Unable to sign out. Please try again.')),
       );
     }
   }
@@ -137,55 +133,25 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           child: Column(
             children: [
-              ProfileInfoTile(
-                icon: Icons.person_outline,
-                title: 'Full Name',
-                value: profile.name.isNotEmpty ? profile.name : 'Not provided',
+              ProfileActionTile(
+                icon: Icons.settings_outlined,
+                title: 'Settings',
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const SettingsScreen()),
+                  );
+                },
               ),
               const Divider(height: 1),
-              ProfileInfoTile(
-                icon: Icons.email_outlined,
-                title: 'Email Address',
-                value: profile.email,
-              ),
-              const Divider(height: 1),
-              ProfileInfoTile(
-                icon: Icons.verified_user_outlined,
-                title: 'Email Verification',
-                value: profile.emailVerified ? 'Verified' : 'Not verified',
-                trailing: Icon(
-                  profile.emailVerified
-                      ? Icons.check_circle
-                      : Icons.info_outline,
-                  color: profile.emailVerified ? Colors.green : Colors.orange,
-                ),
+              ProfileActionTile(
+                icon: Icons.logout,
+                title: 'Sign Out',
+                iconColor: Colors.red,
+                textColor: Colors.red,
+                onTap: _confirmSignOut,
               ),
             ],
-          ),
-        ),
-
-        const SizedBox(height: 28),
-
-        Text(
-          'Account Actions',
-          style: Theme.of(
-            context,
-          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
-        ),
-
-        const SizedBox(height: 12),
-
-        Card(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-            side: BorderSide(color: Colors.grey.shade300),
-          ),
-          child: ProfileActionTile(
-            icon: Icons.logout,
-            title: 'Sign Out',
-            iconColor: Colors.red,
-            textColor: Colors.red,
-            onTap: _confirmSignOut,
           ),
         ),
       ],
