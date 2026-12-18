@@ -26,41 +26,45 @@ class _ProfileScreenState extends State<ProfileScreen> {
     });
   }
 
-  Future<void> _confirmSignOut() async {
-    final shouldSignOut = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) {
-        return AlertDialog(
-          title: const Text('Sign Out'),
-          content: const Text(
-            'Are you sure you want to sign out of your account?',
+  
+Future<void> _confirmSignOut() async {
+  final shouldSignOut = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) {
+      return AlertDialog(
+        title: const Text('Sign Out'),
+        content: const Text(
+          'Are you sure you want to sign out of your account?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Cancel'),
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext, false),
-              child: const Text('Cancel'),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(dialogContext, true),
-              child: const Text('Sign Out'),
-            ),
-          ],
-        );
-      },
-    );
-
-    if (shouldSignOut != true || !mounted) return;
-
-    try {
-      await context.read<AuthProvider>().signOut();
-    } catch (e) {
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Unable to sign out. Please try again.')),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Sign Out'),
+          ),
+        ],
       );
-    }
+    },
+  );
+
+  if (shouldSignOut != true || !mounted) return;
+
+  try {
+    await context.read<AuthProvider>().signOut();
+  } catch (e) {
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Unable to sign out. Please try again.'),
+      ),
+    );
   }
+}
+
 
   @override
   Widget build(BuildContext context) {

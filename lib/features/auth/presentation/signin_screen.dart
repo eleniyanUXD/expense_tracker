@@ -85,7 +85,7 @@ class _SigninScreenState extends State<SigninScreen> {
                   Text(
                     'Sign in to manage your money smarter.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 15, color: Colors.grey.shade600),
+                    style: TextStyle(fontSize: 15, color: Colors.grey.shade700),
                   ),
 
                   const SizedBox(height: 40),
@@ -151,9 +151,7 @@ class _SigninScreenState extends State<SigninScreen> {
                       },
                       child: Text(
                         'Forgot Password?',
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
+                        style: TextStyle(color: Colors.red),
                       ),
                     ),
                   ),

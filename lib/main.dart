@@ -26,6 +26,9 @@ import 'package:expense_tracker/features/profile/presentation/profile_provider.d
 import 'package:expense_tracker/features/settings/data/settings_repository.dart';
 import 'package:expense_tracker/features/settings/presentation/settings_provider.dart';
 
+import 'package:expense_tracker/features/onboarding/data/onboarding_repository.dart';
+import 'package:expense_tracker/features/onboarding/presentation/onboarding_provider.dart';
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -75,6 +78,12 @@ Future<void> main() async {
 
         ChangeNotifierProvider(
           create: (_) => SettingsProvider(SettingsRepository())..loadSettings(),
+        ),
+
+        ChangeNotifierProvider(
+          create: (_) =>
+              OnboardingProvider(OnboardingRepository())
+                ..loadOnboardingStatus(),
         ),
       ],
       child: const ExpenseTrackerApp(),
